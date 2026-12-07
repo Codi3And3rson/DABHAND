@@ -1,0 +1,88 @@
+{
+  "name": "dabhand-studio",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A local component-first 3D modelling and assembly studio",
+  "author": "DABHAND",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "start": "node scripts/dev.mjs --production",
+    "test": "vitest run",
+    "setup:ai": "node scripts/setup-ai.mjs",
+    "package": "npm run build && electron-builder --win dir",
+    "test:desktop": "npm run build && node scripts/smoke-ui.mjs",
+    "test:generation": "npm run build && node scripts/smoke-generation-ui.mjs",
+    "test:ai": "node scripts/smoke-ai.cjs",
+    "format": "prettier --write src electron scripts tests",
+    "build:daily": "node scripts/daily-build.mjs",
+    "launch": "node scripts/launch.mjs",
+    "test:separation": "npm run build && node scripts/smoke-separation.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "lucide-react": "^0.468.0",
+    "manifold-3d": "3.5.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.183.0",
+    "@vitejs/plugin-react": "latest",
+    "electron": "45.6.1",
+    "electron-builder": "^26.0.12",
+    "playwright": "latest",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "8.4.1",
+    "vitest": "latest"
+  },
+  "build": {
+    "appId": "studio.dabhand.desktop",
+    "productName": "DABHAND Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime",
+        "to": "runtime",
+        "filter": [
+          "config.json",
+          "provenance.json",
+          "Qwen3.5-9B-Q4_K_M.gguf",
+          "mmproj-Qwen3.5-9B-F16.gguf",
+          "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+          "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+          "llama/**/*",
+          "licenses/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": true,
+      "icon": "assets/icon.ico",
+      "signExecutable": false
+    }
+  },
+  "overrides": {
+    "tar": "^8.1.2",
+    "minimatch@>=7.0.0 <11.0.8": "^11.0.10"
+  }
+}
