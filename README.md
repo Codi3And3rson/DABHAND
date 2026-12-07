@@ -2,11 +2,27 @@
 
 A standalone Windows desktop modelling workspace built around **editable components**, with a dedicated local AI model and runtime. Projects, geometry operations, image references, and inference stay on the computer. The interface follows the supplied CyberGuardian workspace reference.
 
-**From this source repository:** Install dependencies and run the development or build commands under **Develop and reproduce**. Model weights, local runtime downloads, and packaged executables are not included in this repository.
+## First-time setup on Windows
 
-## Open the application
+**The Git repo does not include an installer, model weights, or the AI runtime.** To run the desktop app from source, use Windows x64, Git, and Node.js 24 or later.
 
-Double-click **`Launch DABHAND.cmd`** to open the latest verified build. The launcher reads `release/last-good.json` and verifies the packaged application before starting it; until the first verified build, it falls back to `release/win-unpacked/DABHAND Studio.exe`. The launcher uses the installed Node.js development runtime. You can also directly open the `.exe` in the dated `release/builds/<build-id>/win-unpacked` folder; that packaged application needs neither Node.js nor a cloud account. Keep the entire `win-unpacked` folder together, including `resources/runtime`.
+```powershell
+git clone https://github.com/Codi3And3rson/DABHAND.git
+cd DABHAND
+npm ci
+npm run setup:ai
+npm run dev
+```
+
+- **Default (about 6.6 GB):** `npm run setup:ai` downloads and verifies Qwen3.5 9B, its matching vision projector, and the llama.cpp runtime.
+- **Smaller option (about 3 GB):** Run `npm run setup:ai -- --model fast` **instead** to install Qwen3-VL 4B.
+- **No AI:** Skip `npm run setup:ai` to use manual editing and STL import/export. Optional TRELLIS.2 image-to-mesh assets are separate and are not installed by either setup command.
+
+The setup script stores the assets in the local `runtime/` folder and reuses verified files. You need internet access for initial setup; inference runs locally. Once DABHAND opens, choose **Local AI → Start runtime**, or select **Generate** to load the configured model on demand. See [Develop and reproduce](#develop-and-reproduce) for builds and packaging.
+
+## Open an existing local build
+
+After building locally, double-click **`Launch DABHAND.cmd`** to open the latest verified build. The launcher reads `release/last-good.json` and verifies the packaged application before starting it; until the first verified build, it falls back to `release/win-unpacked/DABHAND Studio.exe`. The launcher uses the installed Node.js development runtime. You can also directly open the `.exe` in the dated `release/builds/<build-id>/win-unpacked` folder; that packaged application needs neither Node.js nor a cloud account. Keep the entire `win-unpacked` folder together, including `resources/runtime`.
 
 Open **Local AI → Start runtime**, or enter a prompt and choose **Generate**. The first prompt loads the model. Review the proposed components, then apply them to the current project or use them as a new assembly. The default quality profile uses Qwen3.5 9B with a matching vision projector; the faster fallback uses Qwen3-VL 4B. Both accept text and reference images and run locally on the CPU. Use Draft for quicker simple plans, or Detailed for features such as holes and cavities. Review the 3D preview and inspect the geometry before applying or printing.
 
