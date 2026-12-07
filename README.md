@@ -106,3 +106,7 @@ The unit suite covers geometric volume/topology, capped cuts, booleans, hollowin
 `src/App.tsx` implements the workspace; `src/components/Viewport.tsx` manages Three.js; `src/engine/index.ts` implements solid operations with Manifold WASM. `src/engine/separation.ts` and its worker implement cross-section analysis, cavity-safe extraction and checked splitting; `SeparationDialog.tsx` handles the editable plan and actual geometry preview. `electron/main.cjs` provides the isolated native file boundary, `electron/runtime.cjs` manages local inference, and `electron/contracts.cjs` validates projects and plans. AI bottom-of-part placements are converted to the same center-based coordinates used by the geometry engine.
 
 Primary references: [Manifold geometry API](https://manifoldcad.org/docs/jsapi/classes/manifold.Manifold.html), [llama.cpp multimodal runtime](https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md), and [Qwen3-VL 4B model distribution](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF).
+
+## License
+
+The original DABHAND source code is available under the [MIT License](LICENSE). Third-party dependencies and model weights remain under their own licenses; see [Third-party notices](THIRD_PARTY_NOTICES.md).

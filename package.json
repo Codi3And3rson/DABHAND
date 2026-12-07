@@ -4,7 +4,7 @@
   "private": true,
   "description": "A local component-first 3D modelling and assembly studio",
   "author": "DABHAND",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
