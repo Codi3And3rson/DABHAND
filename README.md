@@ -2,6 +2,16 @@
 
 A standalone Windows desktop modelling workspace built around **editable components**, with a dedicated local AI model and runtime. Projects, geometry operations, image references, and inference stay on the computer. The interface follows the supplied CyberGuardian workspace reference.
 
+## Screenshots
+
+![DABHAND Studio running on Windows with the CyberGuardian sample and the model creation panel open](docs/screenshots/studio.png)
+
+*The Windows desktop app with the CyberGuardian sample loaded.*
+
+![DABHAND previewing a mesh split into four parts with the cut planes and volume check displayed](docs/screenshots/part-separation.png)
+
+*Previewing the separated parts of an imported sample before applying the cuts.*
+
 ## First-time setup on Windows
 
 **The Git repo does not include an installer, model weights, or the AI runtime.** To run the desktop app from source, use Windows x64, Git, and Node.js 24 or later.
