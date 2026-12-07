@@ -2,6 +2,10 @@
 
 A standalone Windows desktop modelling workspace built around **editable components**, with a dedicated local AI model and runtime. Projects, geometry operations, image references, and inference stay on the computer. The interface follows the supplied CyberGuardian workspace reference.
 
+**[Download the Windows x64 preview](https://github.com/Codi3And3rson/DABHAND/releases/download/v0.2.0-preview.1/DABHAND-Studio-0.2.0-Windows-x64.zip)** · [Release notes and SHA-256](https://github.com/Codi3And3rson/DABHAND/releases/tag/v0.2.0-preview.1)
+
+Extract the entire ZIP and open `DABHAND Studio.exe`. This unsigned portable preview needs no installer or Node.js. Manual modeling and STL/3MF export work without AI. To use local AI, follow the [source setup instructions](#first-time-setup-on-windows) below.
+
 ## Screenshots
 
 ![DABHAND Studio running on Windows with the CyberGuardian sample and the model creation panel open](docs/screenshots/studio.png)
